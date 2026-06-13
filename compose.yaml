@@ -1,0 +1,26 @@
+name: ${APP_NAME}
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        USER_NAME: ${USER_NAME}
+        GROUP_NAME: ${GROUP_NAME}
+    environment:
+      USER_NAME: ${USER_NAME}
+      GROUP_NAME: ${GROUP_NAME}
+    image: ${APP_NAME}-image
+    hostname: ${APP_NAME}-host
+    container_name: ${APP_NAME}-dev-container
+    ports:
+      - ${SSH_PORT}:22
+    volumes:
+      - ./.ssh:/home/${USER_NAME}/.ssh
+      - app-volume:/app
+      - node-modules-volume:/app/node_modules
+volumes:
+  app-volume:
+    name: ${APP_NAME}-volume
+  node-modules-volume:
+    name: ${APP_NAME}-modules-volume
