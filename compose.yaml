@@ -10,6 +10,9 @@ services:
     environment:
       USER_NAME: ${USER_NAME}
       GROUP_NAME: ${GROUP_NAME}
+      GIT_DEFAULT_BRANCH: ${GIT_DEFAULT_BRANCH}
+      GIT_USER_NAME: ${GIT_USER_NAME}
+      GIT_USER_EMAIL: ${GIT_USER_EMAIL}
     image: ${APP_NAME}-image
     hostname: ${APP_NAME}-host
     container_name: ${APP_NAME}-dev-container
@@ -23,4 +26,4 @@ volumes:
   app-volume:
     name: ${APP_NAME}-volume
   node-modules-volume:
-    name: ${APP_NAME}-modules-volume
+    name: ${APP_NAME}-node-modules

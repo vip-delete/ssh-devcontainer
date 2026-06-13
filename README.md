@@ -32,6 +32,8 @@ Just a Dockerfile you control and one SSH connection.
         └── entrypoint.sh
 4. Set `APP_NAME` (lowercase) and `SSH_PORT` in `.env`
 
+    Optionally, set `GIT_USER_NAME` and `GIT_USER_EMAIL` to configure git identity globally inside the container.
+
 5. Update the list of Debian packages in `Dockerfile` if needed.
 
     Example: add `openjdk-25-jre-headless` for Java.
@@ -106,9 +108,10 @@ Just a Dockerfile you control and one SSH connection.
 
         chmod 600 ~/.ssh/config ~/.ssh/id_ed25519
         git init
+        # Skip if GIT_USER_NAME and GIT_USER_EMAIL are set in .env
         git config --local user.name <your-name>
         git config --local user.email <your-email>
-        git remote add origin git@github.com:<your-name>/<your-project>.git
+        git remote add origin <remote-repository-url>
         # Skip if starting a new project:
         git fetch
         git checkout -t origin/main
